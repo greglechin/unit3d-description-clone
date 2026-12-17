@@ -21,7 +21,7 @@ remain accessible on the target tracker.
 8. Several BBCode transformations are applied for compatibility with the target tracker:
    - `[hide]`/`[/hide]` tags are converted to `[spoiler]`/`[/spoiler]`.
    - `[align=left|center|right]` tags are normalized to `[left]`, `[center]`, `[right]`.
-   - Quotes around color values are removed, so `[color="#f5c70a"]` becomes `[color=#f5c70a]`.
+   - Quotes around color, size and font values are removed, so `[color="#f5c70a"]` becomes `[color=#f5c70a]`.
    - A zero-width space is inserted into `h:m:s` timestamps to prevent unwanted BBCode
      interpretation.
 9. The description is wrapped in `[code]...[/code]`.
