@@ -212,6 +212,7 @@ internal sealed class DescriptionCloner(
         description = description.Replace("[/hide]", "[/spoiler]");
 
         description = ReplaceAlignTags(description);
+        description = UnquoteColorTags(description);
 
         string? originalDescriptionSpoiler = null;
         if (oldTargetDescription.Contains(OriginalInfoSpoilerTag, StringComparison.OrdinalIgnoreCase))
@@ -638,6 +639,19 @@ internal sealed class DescriptionCloner(
             text.Remove(index, length);
             text.Insert(index, replacement);
         }
+        return text;
+    }
+
+    // UNIT3D only accepts unquoted color values
+    private static StringBuilder UnquoteColorTags(StringBuilder text)
+    {
+        var result = Regex.Replace(
+            text.ToString(),
+            @"\[color=(?<quote>[""'])(?<val>[^""'\]]+)\k<quote>\]",
+            "[color=${val}]",
+            RegexOptions.IgnoreCase);
+        text.Clear();
+        text.Append(result);
         return text;
     }
 
