@@ -212,6 +212,7 @@ internal sealed class DescriptionCloner(
         description = description.Replace("[/hide]", "[/spoiler]");
 
         description = ReplaceAlignTags(description);
+        description = UnquoteStyleTags(description);
 
         string? originalDescriptionSpoiler = null;
         if (oldTargetDescription.Contains(OriginalInfoSpoilerTag, StringComparison.OrdinalIgnoreCase))
@@ -638,6 +639,19 @@ internal sealed class DescriptionCloner(
             text.Remove(index, length);
             text.Insert(index, replacement);
         }
+        return text;
+    }
+
+    // UNIT3D only accepts unquoted color, size and font values
+    private static StringBuilder UnquoteStyleTags(StringBuilder text)
+    {
+        var result = Regex.Replace(
+            text.ToString(),
+            @"\[(?<tag>color|size|font)=(?<quote>[""'])(?<val>[^""'\]]+)\k<quote>\]",
+            "[${tag}=${val}]",
+            RegexOptions.IgnoreCase);
+        text.Clear();
+        text.Append(result);
         return text;
     }
 
